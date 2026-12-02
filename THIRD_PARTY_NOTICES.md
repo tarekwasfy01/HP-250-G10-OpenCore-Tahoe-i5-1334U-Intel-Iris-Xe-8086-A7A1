@@ -7,14 +7,15 @@ This repository preserves the active components of one HP 250 G10 setup. It does
 | OpenCore, OpenRuntime, ResetNvramEntry | [acidanthera/OpenCorePkg](https://github.com/acidanthera/OpenCorePkg/tree/1.0.8) |
 | OpenHfsPlus | [OpenCorePkg Legacy OpenHfsPlus](https://github.com/acidanthera/OpenCorePkg/tree/1.0.8/Legacy) |
 | Lilu | [acidanthera/Lilu](https://github.com/acidanthera/Lilu) |
-| WhateverXe | [b00t0x/WhateverXe 0.7.0](https://github.com/b00t0x/WhateverXe/tree/0.7.0) |
+| NootedGreen and WhateverGreen | [tarekwasfy01 NootedGreen HP fork](https://github.com/tarekwasfy01/NootedGreen-for-Intel-Iris-Xe-on-Raptor-Lake-U-8086-A7A1-) and [acidanthera/WhateverGreen](https://github.com/acidanthera/WhateverGreen); see included notices and source patch |
 | AMFIPass Mod | [b00t0x/WhateverXe-Graphics](https://github.com/b00t0x/WhateverXe-Graphics), derived from AMFIPass by Dhinak G |
 | VirtualSMC | [acidanthera/VirtualSMC](https://github.com/acidanthera/VirtualSMC) |
 | NVMeFix | [acidanthera/NVMeFix](https://github.com/acidanthera/NVMeFix) |
 | VoodooI2C, VoodooGPIO and VoodooI2CHID | [VoodooI2C/VoodooI2C](https://github.com/VoodooI2C/VoodooI2C) |
 | VoodooInput | [acidanthera/VoodooInput](https://github.com/acidanthera/VoodooInput) |
 | VoodooPS2Controller | [acidanthera/VoodooPS2](https://github.com/acidanthera/VoodooPS2) |
-| AirPort_RTW89, front-end and Realtek firmware | [FranciumOS-org/AirPort_RTW89](https://github.com/FranciumOS-org/AirPort_RTW89); bundled license files are retained under its Resources directory |
+| AirPort_RTW89 0.7.1-BETA, AirPortRTW89Front, OwlyAirLinkBridge 0.1.0 and Realtek firmware | [FranciumOS-org/AirPort_RTW89](https://github.com/FranciumOS-org/AirPort_RTW89); GPL license and upstream notices are retained under the kext Resources |
+| BroadTek 0.3.0 | [FranciumOS-org/AirPort_RTW89](https://github.com/FranciumOS-org/AirPort_RTW89); MIT license in `licenses/BroadTek-MIT.txt` |
 | IOSkywalkFamily and IO80211FamilyLegacy compatibility payloads | Apple-origin Wi-Fi components distributed for compatibility through [Dortania/OpenCore-Legacy-Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher); not covered by this repository's MIT license |
 | Generated HP ACPI tables | Generated from the reference laptop's firmware using [lzhoang2801/OpCore-Simplify](https://github.com/lzhoang2801/OpCore-Simplify) and OpenCore-compatible SSDT patterns |
 
@@ -68,3 +69,8 @@ other machines and long-term operation are not qualified.
 ## ReYogaSMC HP fan telemetry (23 November 2026)
 
 The EFI includes ReYogaSMC, based on upstream commit `61ba0f8179c9aa6f8b0915d4af0ed81dbfa3797c`, with an HP WMI read-only fan RPM change. The reference laptop reported one fan at 3302 RPM. The corresponding source patch and full GPL-2.0 license are included in `docs/reyogasmc-hp-wmi.patch` and `licenses/ReYogaSMC-GPL-2.0.txt`. `SMCSuperIO.kext` is present but disabled in this EFI; `SMCProcessor.kext` remains enabled, while CPU temperature values are not yet confirmed.
+
+
+## AirDrop network path (2 December 2026)
+
+AirPort_RTW89 0.7.1-BETA, BroadTek 0.3.0 and OwlyAirLinkBridge 0.1.0 are included with the configured load order and boot arguments. Owner-provided logs show both Wi-Fi driver services published, Wi-Fi assigned to `en1`, and `awdl0` active on Tahoe 25G332. This confirms interface setup only; an end-to-end AirDrop transfer with another Apple device has not been verified.

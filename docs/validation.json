@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-15",
+  "date": "2026-12-02",
   "ocvalidate": "OpenCore 1.0.8: no issues",
   "public_identity_scrubbed": true,
   "source": "95-file private OCTEST promotion snapshot; owner-confirmed audible microphone capture; TAHOE-BOOT replacement hash-verified by user-run script",
@@ -11,6 +11,8 @@
     "actual HAL conversion and IPC/reply tests under ASan/UBSan",
     "actual lazy service startup host harness",
     "HAL pkg expanded: only expected HAL payload, non-relocatable install location",
-    "no live installation or automatic recording for release validation"
-  ]
+    "no live installation or automatic recording for release validation",
+    "AirDrop bundle versions, configured order and preserved SMBIOS scrubbing"
+  ],
+  "airdrop_evidence": "Owner-provided 25G332 logs: AirPortRTW89Front/AirPort_RTW89 published, Wi-Fi en1, awdl0 active; no end-to-end transfer evidence."
 }

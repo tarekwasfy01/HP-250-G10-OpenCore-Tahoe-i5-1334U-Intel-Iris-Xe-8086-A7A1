@@ -49,9 +49,10 @@
   },
   "AirPort_RTW89": {
     "repository": "FranciumOS-org/AirPort_RTW89",
-    "source": "https://github.com/FranciumOS-org/AirPort_RTW89/blob/main/LICENSE",
-    "license": "NOASSERTION",
-    "saved": true
+    "source": "https://github.com/FranciumOS-org/AirPort_RTW89/releases",
+    "license": "GPL-2.0; upstream notices retained in kext resources",
+    "saved": true,
+    "version": "0.7.1-BETA"
   },
   "OpCore-Simplify": {
     "repository": "lzhoang2801/OpCore-Simplify",
@@ -71,5 +72,20 @@
     "license": "GPL-2.0",
     "saved": true,
     "local_patch": "../docs/reyogasmc-hp-wmi.patch"
+  },
+  "BroadTek": {
+    "repository": "FranciumOS-org/AirPort_RTW89",
+    "source": "https://github.com/FranciumOS-org/AirPort_RTW89/releases",
+    "version": "0.3.0",
+    "license": "MIT",
+    "saved": true,
+    "license_file": "BroadTek-MIT.txt"
+  },
+  "OwlyAirLinkBridge": {
+    "repository": "FranciumOS-org/AirPort_RTW89 (Owly development work)",
+    "source": "https://github.com/FranciumOS-org/AirPort_RTW89/releases",
+    "version": "0.1.0",
+    "license": "GPL-2.0; notices retained in AirPort_RTW89 resources",
+    "saved": true
   }
 }
