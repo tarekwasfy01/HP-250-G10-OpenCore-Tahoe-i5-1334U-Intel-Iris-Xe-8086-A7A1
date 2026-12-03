@@ -1,8 +1,9 @@
 {
-  "target_build": "25G332",
-  "kernel_uuid": "6C1D9A1B-2356-3B90-AA3F-0B8CE3907086",
-  "package": "HP250Dmic-HAL-0.1.0-25G332.pkg",
-  "package_sha256": "3da8d072b1e266193a8041da1b05f5e95ebd3407cfc33003aefdd0742db58b9f",
+  "last_verified_os_build": "25G424",
+  "os_build_gate": false,
+  "25G424_runtime_status": "Owner confirmed the internal microphone worked after normal OCTEST boot with the rebuilt graphics stack; HDMI, speakers, and Metal acceleration were also confirmed.",
+  "package": "HP250Dmic-HAL-0.1.0.pkg",
+  "package_sha256": "de0ba7e935246e4460552ecc0421a4909fe315fb5440d097fb907aa37496c48f",
   "developer_id_signed": false,
   "notarized": false,
   "only_installs": "/Library/Audio/Plug-Ins/HAL/HP250Dmic.driver",

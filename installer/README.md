@@ -1,28 +1,28 @@
 # HP 250 G10 graphics installer tools
 
-Target: **macOS Tahoe 26.7.2 / build 25G332**, x86_64, matching HP A7A1 NootedGreen EFI. This is the confirmed NG system stack, not the WhateverXe Graphics package. Copying the EFI alone does not install these components.
+Last owner-confirmed runtime: **macOS Tahoe 26.7.4 / build 25G424**, x86_64, matching HP A7A1 NootedGreen EFI. There is no exact OS build-number gate; payload SHA-256 manifests and code-signature checks remain. This is the confirmed NG system stack, not the WhateverXe Graphics package. Copying the EFI alone does not install these components.
 
 ## Two packages
 
-1. **HP250-Graphics-Installer-Tools.pkg** is public. It installs only the builder, verification manifest, installer helpers and license notices into `/Library/Application Support/HP250Graphics/Tools`. It does **not** activate graphics or install Apple binaries.
-2. The builder creates **HP250-NootedGreen-SystemStack-25G332.pkg** locally from files you already have. The complete private package installs the eleven targeted TGL/HookCase/Metal/compiler directories. It is intentionally not uploaded to this repository: its Apple-origin binaries are not licensed by the repository's MIT license or by merely including notices.
+1. **HP250-Graphics-Installer-Tools-20261203.pkg** is public. It installs only the builder, module map, installer helpers and license notices into `/Library/Application Support/HP250Graphics/Tools`. It does **not** activate graphics or install Apple binaries.
+2. The builder creates **HP250-NootedGreen-SystemStack.pkg** locally from files you already have. The complete private package installs the eleven targeted TGL/HookCase/Metal/compiler directories. It is intentionally not uploaded to this repository: its Apple-origin binaries are not licensed by the repository's MIT license or by merely including notices.
 
 These packages are not Developer ID Installer signed. No Gatekeeper or signature enforcement is disabled by the tooling. A working Python 3.9+ (Xcode/Command Line Tools) is required by both the builder and the full installer's scripts. The builder calls Apple's pkgbuild. Never run an unreviewed package as root.
 
 ## Create the full package from the working reference system
 
-After installing the public tools package:
+After installing the public tools package, the builder captures a fresh SHA-256 inventory of the selected local components and verifies their nested code signatures. It does not compare the host against a fixed OS build or a frozen 25G332 manifest. The checked-in `manifest.json` is retained as historical reference only. All eleven enumerated components must be present. The shader bundle can be rebuilt from the local donor bundles with `NootedGreen-RaptorLake-A7A1/macos/build-all.sh`; a missing system copy can then be restored with the rollback-capable `macos/install-current-userland.sh` helper.
 
 ```sh
-python3 "/Library/Application Support/HP250Graphics/Tools/build_local.py" --source-root / --output "$HOME/Desktop/HP250-NootedGreen-SystemStack-25G332.pkg"
+python3 "/Library/Application Support/HP250Graphics/Tools/build_local.py" --source-root / --output "$HOME/Desktop/HP250-NootedGreen-SystemStack.pkg"
 ```
 
-Alternatively, run `python3 installer/build_local.py --source-root / --output /your/new/output.pkg` from this checkout. Every local source file must match `manifest.json`; different files are rejected. Do not use `sudo` just to build unless your local source permissions require it. Building changes no live graphics files.
+Alternatively, run `python3 installer/build_local.py --source-root / --output /your/new/output.pkg` from this checkout. Do not use `sudo` just to build unless your local source permissions require it. Building changes no live graphics files.
 
 ## Full package behavior
 
-- Accepts only the currently running startup volume and build **25G332**.
-- Verifies all source hashes and all eleven bundle code signatures.
+- Accepts only the currently running startup volume; there is no exact OS build-number check.
+- Records all source hashes in the package and verifies all eleven bundle code signatures.
 - Backs up previous targeted files, `/Library/KernelCollections`, and Preboot `KernelCollections` before writing the new stack. Saved file contents are verified; original ownership and modes are recorded.
 - Writes only the enumerated graphics components. EFI partitions, identities, audio, WLAN, Bluetooth, battery, cursor overlay and energy settings are left alone.
 - Registers HookCase and the two NG TGL kexts with kmutil. Exit 28 is accepted only when it explicitly requests reboot; the three exact bundle IDs and UUIDs must then appear in the Auxiliary KC.
@@ -31,11 +31,11 @@ Alternatively, run `python3 installer/build_local.py --source-root / --output /y
 
 **The shared macOS stack affects every EFI booting this macOS.** A different bootloader does not isolate `/Library`. Keep an external recovery route and a matching known-good EFI before installing. This package does not restore or create the EFI, and does not install the separate HP250Dmic microphone components or fix system sleep. See the root guide for the now owner-confirmed microphone setup.
 
-After success, restart manually through the matching NootedGreen EFI. A local build or passed checks do not qualify a new macOS build or another laptop. An installer error must be investigated before rebooting.
+After success, restart manually through the matching NootedGreen EFI. Removing the build-number gate does not certify new macOS builds or other laptops; the owner confirmed normal OCTEST boot with Metal acceleration, audio output, microphone, and HDMI after installing the matching local stack and rebuilt EFI Kext on 25G424. An installer error must be investigated before rebooting.
 
 ## Restore
 
-For a failed installation the installer attempts rollback automatically. To restore a completed backup on the same running **25G332** installation:
+For a failed installation the installer attempts rollback automatically. To restore a completed backup on the same running macOS installation:
 
 ```sh
 sudo python3 "/Library/Application Support/HP250Graphics/Backups/TIMESTAMP/RESTORE.py" restore "/Library/Application Support/HP250Graphics/Backups/TIMESTAMP"

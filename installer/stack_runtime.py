@@ -66,7 +66,6 @@ def restore(backup):
 
 def main():
     assert os.geteuid()==0, 'Run with sudo'
-    assert subprocess.check_output(['/usr/bin/sw_vers','-buildVersion'],text=True).strip()=='25G332', 'Only verified for macOS build 25G332'
     if sys.argv[1]=='restore':
         restore(Path(sys.argv[2]));print('Saved graphics files and kernel collections restored. Reboot required.');return
     assert sys.argv[1]=='install'

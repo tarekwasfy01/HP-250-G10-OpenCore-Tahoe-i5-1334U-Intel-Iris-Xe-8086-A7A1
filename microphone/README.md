@@ -1,8 +1,10 @@
 # HP250Dmic 0.1.0 — HP 250 G10 internal digital microphone
 
-**Owner-confirmed audible capture, 15 November 2026**, on HP 250 G10 / i5-1334U,
-Intel 8086:51CA / subsystem 103C:8B34, Tahoe 25G332. This is a custom experimental
-hardware port, not support for every Intel SST laptop.
+**Owner-confirmed audible capture on HP 250 G10 / i5-1334U, Intel 8086:51CA /
+subsystem 103C:8B34, including after updating to Tahoe 26.7.4 (25G424). The
+installer has no exact macOS build-number gate; later builds still require
+separate runtime validation. This is a custom experimental hardware port, not support for
+every Intel SST laptop.
 
 Build marker: `lazy-controller-ipc3-reply-v1`.
 Kernel executable UUID: `6C1D9A1B-2356-3B90-AA3F-0B8CE3907086` in this snapshot.

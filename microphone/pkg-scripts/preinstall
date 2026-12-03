@@ -5,7 +5,6 @@ set -euo pipefail
 from pathlib import Path
 import datetime,hashlib,json,os,plistlib,shutil,subprocess
 assert os.geteuid()==0
-assert subprocess.check_output(['/usr/bin/sw_vers','-buildVersion'],text=True).strip()=='25G332','Only tested on macOS build 25G332'
 assert subprocess.check_output(['/usr/bin/uname','-m'],text=True).strip()=='x86_64','Intel only'
 def n(x):return int.from_bytes(x[:4],'little') if isinstance(x,bytes) else x
 def match(items):

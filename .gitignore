@@ -25,5 +25,8 @@ __pycache__/
 # Local microphone build outputs
 microphone/build/
 microphone/firmware-embed.s
+
+# Private graphics payload includes Apple-origin binaries; never publish it.
+/packages/HP250-NootedGreen-SystemStack-local-*.pkg
 __pycache__/
 *.pyc

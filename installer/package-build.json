@@ -1,17 +1,34 @@
 {
-  "target_build": "25G332",
-  "public_tools_package": "HP250-Graphics-Installer-Tools-20261114.pkg",
-  "public_tools_sha256": "31fc4a74fc5aa67facbee9362a3afacf147f7d2fcb5fadc6a2f325d69d22222c",
-  "private_full_package_bytes": 81787464,
-  "private_full_package_sha256": "cd782d4aa4e520a6a3afafa985c74862fc5ebd82d3dc1120c80173c72751c54c",
-  "private_full_package_published": false,
+  "last_verified_os_build": "25G424",
+  "os_build_gate": false,
+  "payload_integrity_gate": "SHA-256 manifest and nested code-signature verification",
+  "public_tools_package": "HP250-Graphics-Installer-Tools-20261203.pkg",
+  "public_tools_sha256": "a40558f6135b76d6c5c8db44fcbd90941ae25be2633583e340c667429f3f9560",
+  "previous_private_full_package": {
+    "bytes": 81769032,
+    "sha256": "cd782d4aa4e520a6a3afafa985c74862fc5ebd82d3dc1120c80173c72751c54c",
+    "published": false,
+    "built_on_os_build": "25G332",
+    "had_os_build_gate": true
+  },
   "validation": [
-    "Built with pkgbuild",
-    "Full local archive expanded and all payload hashes verified",
-    "Altered payload rejected by manifest validation",
-    "No live installation performed",
+    "Historical private package built with pkgbuild on 2026-11-15",
+    "Historical package archive hashes were checked",
     "No automatic reboot",
-    "Public tools package includes no Apple graphics payload"
+    "Public tools package includes no Apple graphics payload",
+    "Current private package built with pkgbuild on 2026-12-03 from the running 26.7.4 (25G424) installation",
+    "Private package SHA-256 verified; not uploaded and not installed during package creation",
+    "The package records the current local system-stack files and checks their signatures and hashes; it does not compile Apple graphics Kexts from source",
+    "Installed successfully on the running macOS 26.7.4 (25G424) system; following normal OCTEST boot, owner confirmed Metal, audio output, and microphone."
   ],
-  "private_full_package_rebuilt": "2026-11-15"
+  "current_private_full_package": {
+    "file": "HP250-NootedGreen-SystemStack-local-20261203.pkg",
+    "bytes": 81769032,
+    "sha256": "d321c86801023915b9c734e0a18be4e7fc964ffb29a96db3977a2d65efd50191",
+    "built_on_os_version": "26.7.4",
+    "built_on_os_build": "25G424",
+    "published": false,
+    "installed": true
+  },
+  "current_private_full_package_rebuild_status": "Installed successfully from the locally built package on macOS Tahoe 26.7.4 build 25G424. Owner then confirmed normal OCTEST boot with Metal acceleration, speaker output, and internal microphone. The private package remains excluded from the public repository."
 }

@@ -1,8 +1,14 @@
 # HP 250 G10 — macOS Tahoe, accelerated Iris Xe, HDMI and internal microphone
 
-Updated **2 December 2026**. On this HP 250 G10 with a Core i5-1334U, the owner confirmed a correctly colored desktop on an ASUS VX228 connected to the built-in HDMI port at **1920 × 1080, 60 Hz**. The internal display stayed usable. The test used OCTEST, the custom NootedGreen v32 build and the matching Tahoe 25G332 graphics stack. The owner also confirmed audible capture from the built-in microphone on 15 November.
+Updated **3 December 2026**. On this HP 250 G10 with a Core i5-1334U, the owner confirmed a correctly colored desktop on an ASUS VX228 connected to the built-in HDMI port at **1920 × 1080, 60 Hz** under Tahoe 26.7.2 (25G332). After updating to Tahoe 26.7.4 (25G424), the locally rebuilt matching graphics stack and NootedGreen Kext were installed on the OCTEST EFI. The owner then confirmed a normal OCTEST boot with Metal acceleration, speaker output, the internal microphone, and HDMI output working.
 
 Generate your own SMBIOS identity before booting. Follow the graphics installation section for the macOS-side dependencies.
+
+## macOS build compatibility
+
+The exact macOS build matters. Tahoe 26.7.2 (25G332) had a working HDMI test. After moving to Tahoe 26.7.4 (25G424), graphics acceleration initially failed until the matching macOS-side graphics stack was restored/rebuilt and the NootedGreen Kext was rebuilt and installed on OCTEST. The owner then confirmed Metal, speakers, microphone, and HDMI output working on a normal OCTEST boot.
+
+The system graphics components are shared by all EFI boot choices; an EFI-only replacement does not restore them. A missing build-number gate does not mean that every macOS build is compatible. Revalidate each OS update on a separate test EFI and keep a recovery EFI.
 
 ## Hardware and status
 
@@ -14,7 +20,7 @@ Generate your own SMBIOS identity before booting. Follow the graphics installati
 | Audio | Intel 8086:51CA, subsystem 103C:8B34 / Realtek ALC236 |
 | Internal microphone | Two digital microphones through Intel SOF/SST |
 | Wireless | RTL8852BE 10EC:B85B / Bluetooth USB 0BDA:B85D |
-| Software | Tahoe 26.7.2 **25G332**, OpenCore **1.0.8**, MacBookPro16,2 |
+| Latest owner-confirmed runtime | Tahoe 26.7.4 **25G424** on OCTEST; Metal, speakers, internal microphone, and HDMI output confirmed. |
 
 | Feature | Result on this laptop |
 | --- | --- |
@@ -52,19 +58,19 @@ The HP build requests power for display pipe B and selects the legacy gamma mode
 ioreg -lw0 | grep -E 'HPHDMITrialBuild|HPHDMIGammaB'
 ```
 
-The tested build reports `hp-hdmi-v32-pipe-b-legacy-gamma`. The gamma property is published after the external modeset. Booting with HDMI attached and resuming an external display after sleep remain unverified.
+The tested build reports `hp-hdmi-v32-pipe-b-legacy-gamma`. The same external output was confirmed after the update to 26.7.4 (25G424). Booting with HDMI attached and resuming an external display after sleep remain unverified.
 
 ## Included files
 
 - [`EFI/`](EFI): sanitized current EFI, custom NootedGreen + WhateverGreen,
   audio output, Wi-Fi, Bluetooth, battery, brightness and **enabled HP250Dmic.kext**.
-- [**HP250Dmic-HAL-0.1.0-25G332.pkg**](packages/HP250Dmic-HAL-0.1.0-25G332.pkg):
+- [**HP250Dmic-HAL-0.1.0.pkg**](packages/HP250Dmic-HAL-0.1.0.pkg):
   actual microphone CoreAudio plug-in installer, with license notices.
 - [`microphone/`](microphone/README.md): microphone kernel/HAL source, build
   script, Intel SOF firmware, pipeline definition and licenses.
 - [`installer/`](installer/README.md): builder for a **private full graphics
   package from an existing matching local graphics installation**.
-- [Graphics Installer Tools.pkg](packages/HP250-Graphics-Installer-Tools-20261114.pkg):
+- [Graphics Installer Tools.pkg](packages/HP250-Graphics-Installer-Tools-20261203.pkg):
   graphics builder and documentation only, **not the graphics payload**.
 - [`docs/`](docs): hardware/component inventory and graphics source patches.
 - [`SHA256SUMS`](SHA256SUMS): public release file hashes.
@@ -84,9 +90,11 @@ Windows boot files or another OS's EFI. These public packages do not repartition
 or clear a disk, and do not automatically install the EFI.
 
 Compare your hardware IDs with the reference above. The microphone installer
-checks **8086:51CA / 103C:8B34** and **25G332**. Do not bypass those checks for a
-different laptop or macOS build. Python 3 is required by the installer tools;
-the microphone source build additionally requires Xcode command-line tools.
+checks **8086:51CA / 103C:8B34** and Intel architecture, with no exact macOS
+build-number gate. The internal microphone was owner-confirmed working on OCTEST under
+26.7.4 (25G424). Python 3 is required by
+the installer tools; the microphone source build additionally requires Xcode
+command-line tools.
 
 ### 2. Prepare the matching graphics system stack
 
@@ -97,18 +105,20 @@ bridge files inside macOS. Copying an EFI does not install them.
 See [graphics installation and recovery](installer/README.md),
 [source lineage/build metadata](docs/nootedgreen-build.json), and the companion
 [HP 250 G10 NootedGreen fork for Iris Xe A7A1](https://github.com/tarekwasfy01/NootedGreen-for-Intel-Iris-Xe-on-Raptor-Lake-U-8086-A7A1-)
-([v32 tested release](https://github.com/tarekwasfy01/NootedGreen-for-Intel-Iris-Xe-on-Raptor-Lake-U-8086-A7A1-/releases/tag/hp-a7a1-v32)). The public tools
+([latest driver build and release notes](https://github.com/tarekwasfy01/NootedGreen-for-Intel-Iris-Xe-on-Raptor-Lake-U-8086-A7A1-/releases)). The public tools
 package installs only the builder. On an installation already containing the
-exact verified graphics source files, create a private full package:
+complete graphics source stack, create a private full package. The builder
+captures fresh input hashes and verifies each bundle signature; it does not
+compare against a hard-coded macOS build number:
 
 ```sh
-python3 installer/build_local.py --source-root / --output "$HOME/Desktop/HP250-NootedGreen-SystemStack-25G332.pkg"
+python3 installer/build_local.py --source-root / --output "$HOME/Desktop/HP250-NootedGreen-SystemStack.pkg"
 ```
 
 If installation of that locally generated package is needed on a matching system:
 
 ```sh
-sudo installer -pkg "$HOME/Desktop/HP250-NootedGreen-SystemStack-25G332.pkg" -target /
+sudo installer -pkg "$HOME/Desktop/HP250-NootedGreen-SystemStack.pkg" -target /
 ```
 
 Follow its backup/check instructions. **Do not reinstall graphics on the working
@@ -152,7 +162,7 @@ Both pieces are required:
 From the repository root:
 
 ```sh
-sudo installer -pkg packages/HP250Dmic-HAL-0.1.0-25G332.pkg -target /
+sudo installer -pkg packages/HP250Dmic-HAL-0.1.0.pkg -target /
 ```
 
 The package is **unsigned and not notarized**; its plug-in is ad-hoc signed.

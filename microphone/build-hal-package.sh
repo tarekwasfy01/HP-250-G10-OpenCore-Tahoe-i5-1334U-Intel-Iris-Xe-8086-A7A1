@@ -1,8 +1,10 @@
 #!/bin/bash
 set -euo pipefail
+CALLER="$(pwd)"
 cd "$(dirname "$0")"
 ROOT="$PWD"
-OUT="${1:-$ROOT/../packages/HP250Dmic-HAL-0.1.0-25G332.pkg}"
+OUT="${1:-$ROOT/../packages/HP250Dmic-HAL-0.1.0.pkg}"
+[[ "$OUT" == /* ]] || OUT="$CALLER/$OUT"
 [[ ! -e "$OUT" ]] || { echo 'Output already exists; choose a new path.'; exit 1; }
 /usr/bin/codesign --verify --strict "$ROOT/dist/HP250Dmic.driver"
 WORK=$(mktemp -d /private/tmp/HP250Dmic-pkg.XXXXXX)
