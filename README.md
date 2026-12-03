@@ -104,8 +104,8 @@ bridge files inside macOS. Copying an EFI does not install them.
 
 See [graphics installation and recovery](installer/README.md),
 [source lineage/build metadata](docs/nootedgreen-build.json), and the companion
-[HP 250 G10 NootedGreen fork for Iris Xe A7A1](https://github.com/tarekwasfy01/NootedGreen-for-Intel-Iris-Xe-on-Raptor-Lake-U-8086-A7A1-)
-([latest driver build and release notes](https://github.com/tarekwasfy01/NootedGreen-for-Intel-Iris-Xe-on-Raptor-Lake-U-8086-A7A1-/releases)). The public tools
+[HP 250 G10 NootedGreen fork for Iris Xe A7A1](https://github.com/tarekwasfy01/NootedGreen-for-Intel-Iris-Xe-on-Raptor-Lake-U-8086-A7A1)
+([latest driver build and release notes](https://github.com/tarekwasfy01/NootedGreen-for-Intel-Iris-Xe-on-Raptor-Lake-U-8086-A7A1/releases)). The public tools
 package installs only the builder. On an installation already containing the
 complete graphics source stack, create a private full package. The builder
 captures fresh input hashes and verifies each bundle signature; it does not
